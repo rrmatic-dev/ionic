@@ -1,1 +1,290 @@
+.modern-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --border-width: 0;
+    --min-height: 70px;
+  }
+}
 
+.header-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+
+  // Brand Section
+  .brand-section {
+    display: flex;
+    align-items: center;
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .logo-icon {
+        font-size: 24px;
+        color: white;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 6px;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+      }
+
+      .brand-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: -0.5px;
+      }
+    }
+  }
+
+  // Search Section
+  .search-section {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 24px;
+
+    .search-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 0 16px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      &:focus-within {
+        background: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .search-icon {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.8);
+        margin-right: 8px;
+      }
+
+      .search-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 12px 0;
+        color: white;
+        font-size: 14px;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+      }
+
+      .search-clear {
+        --padding-start: 4px;
+        --padding-end: 4px;
+        margin: 0;
+
+        ion-icon {
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  // Actions Section
+  .actions-section {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .action-btn {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      margin: 0;
+      position: relative;
+      color: white;
+
+      ion-icon {
+        font-size: 20px;
+      }
+
+      // Notification Badge
+      .notification-badge {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        font-size: 10px;
+        min-width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      // User Avatar
+      .user-avatar {
+        width: 32px;
+        height: 32px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      // Cart Container
+      .cart-container {
+        position: relative;
+
+        .cart-icon {
+          font-size: 22px;
+        }
+
+        .cart-badge {
+          position: absolute;
+          top: -4px;
+          right: -4px;
+          font-size: 10px;
+          min-width: 18px;
+          height: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// Categories Bar
+.categories-toolbar {
+  --background: white;
+  --border-color: transparent;
+  --min-height: 56px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+  .categories-segment {
+    --background: transparent;
+
+    ion-segment-button {
+      --background: transparent;
+      --background-checked: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --color: #666;
+      --color-checked: white;
+      --border-radius: 20px;
+      --padding-top: 8px;
+      --padding-bottom: 8px;
+      --padding-start: 16px;
+      --padding-end: 16px;
+      min-height: 36px;
+      margin: 0 4px;
+
+      ion-label {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: none;
+      }
+    }
+  }
+}
+
+// Dark Theme Support
+@media (prefers-color-scheme: dark) {
+  .categories-toolbar {
+    --background: #1a1a1a;
+
+    .categories-segment {
+      ion-segment-button {
+        --color: #ccc;
+        --color-checked: white;
+      }
+    }
+  }
+}
+
+// Mobile Responsive
+@media (max-width: 768px) {
+  .header-toolbar {
+    --padding-start: 12px;
+    --padding-end: 12px;
+
+    .search-section {
+      display: none;
+    }
+
+    .brand-section .logo-container .brand-name {
+      font-size: 18px;
+    }
+
+    .actions-section {
+      gap: 2px;
+
+      .action-btn {
+        --padding-start: 6px;
+        --padding-end: 6px;
+
+        ion-icon {
+          font-size: 18px;
+        }
+
+        .user-avatar {
+          width: 28px;
+          height: 28px;
+        }
+      }
+    }
+  }
+
+  .categories-toolbar {
+    .categories-segment {
+      ion-segment-button {
+        --padding-start: 12px;
+        --padding-end: 12px;
+        margin: 0 2px;
+
+        ion-label {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+// Tablet Responsive
+@media (max-width: 1024px) and (min-width: 769px) {
+  .search-section {
+    max-width: 400px;
+    margin: 0 16px;
+  }
+}
+
+// Hover Effects
+.action-btn {
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    --background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// Search bar animation
+.search-container {
+  animation: slideInDown 0.3s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+}
